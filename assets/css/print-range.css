@@ -1,0 +1,14 @@
+.print-range {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.print-range input {
+  width: 80px;
+}
+
+.print-range span {
+  color: #6c757d;
+  font-size: 0.85rem;
+}

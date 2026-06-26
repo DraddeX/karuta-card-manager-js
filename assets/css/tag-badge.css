@@ -1,0 +1,9 @@
+.tag-badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  background: #e9ecef;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #495057;
+}

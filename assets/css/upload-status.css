@@ -1,0 +1,13 @@
+.upload-status {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.upload-status.success {
+  color: #1a7a3c;
+}
+
+.upload-status.error {
+  color: #c0392b;
+}

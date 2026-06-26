@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karuta Card Manager</title>
+
+    <!-- Base -->
+    <link rel="stylesheet" href="assets/css/ids.css" />
+    <link rel="stylesheet" href="assets/css/reset.css" />
+    <link rel="stylesheet" href="assets/css/body.css" />
+    <link rel="stylesheet" href="assets/css/header.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/panel.css" />
+
+    <!-- Upload -->
+    <link rel="stylesheet" href="assets/css/upload-area.css" />
+    <link rel="stylesheet" href="assets/css/upload-status.css" />
+    <link rel="stylesheet" href="assets/css/spinner.css" />
+
+    <!-- Filters -->
+    <link rel="stylesheet" href="assets/css/filters-grid.css" />
+    <link rel="stylesheet" href="assets/css/filter-group.css" />
+    <link rel="stylesheet" href="assets/css/quality-checks.css" />
+    <link rel="stylesheet" href="assets/css/print-range.css" />
+    <link rel="stylesheet" href="assets/css/filter-actions.css" />
+    <link rel="stylesheet" href="assets/css/btn.css" />
+
+    <!-- Results -->
+    <link rel="stylesheet" href="assets/css/summary-bar.css" />
+    <link rel="stylesheet" href="assets/css/table-wrapper.css" />
+    <link rel="stylesheet" href="assets/css/stars.css" />
+    <link rel="stylesheet" href="assets/css/tag-badge.css" />
+    <link rel="stylesheet" href="assets/css/empty-state.css" />
+
+    <!-- Code output -->
+    <link rel="stylesheet" href="assets/css/copy-btn-row.css" />
+    <link rel="stylesheet" href="assets/css/code-output.css" />
+  </head>
+  <body>
+    <header>
+      <img src="assets/images/karuta.jpg" alt="karuta" id="karuta" />
+      <h1>Karuta Card Manager</h1>
+    </header>
+
+    <main>
+      <!-- Upload -->
+      <div class="panel" id="upload-panel">
+        <h2>Upload CSV</h2>
+        <div class="upload-area" id="drop-zone">
+          <input type="file" id="csv-input" accept=".csv" />
+          <div class="upload-icon">📂</div>
+          <p>
+            Drag &amp; drop your <strong>karuta_sheet.csv</strong> here, or
+            click to browse
+          </p>
+          <p style="margin-top: 0.3rem; font-size: 0.8rem">
+            Max 10 MB · .csv only
+          </p>
+        </div>
+        <div class="upload-status" id="upload-status"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="panel" id="filters-panel" style="display: none">
+        <h2>Filters</h2>
+        <div class="filters-grid">
+          <div class="filter-group">
+            <label>Tag</label>
+            <select id="filter-tag">
+              <option value="">All tags</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>No tag only</label>
+            <label
+              style="
+                flex-direction: row;
+                align-items: center;
+                gap: 0.4rem;
+                cursor: pointer;
+                font-size: 0.875rem;
+              "
+            >
+              <input type="checkbox" id="filter-no-tag" /> Cards without tag
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <label>Series</label>
+            <input
+              type="text"
+              id="filter-series"
+              placeholder="Search series…"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label>Character</label>
+            <input
+              type="text"
+              id="filter-character"
+              placeholder="Search character…"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label>Edition</label>
+            <input
+              type="number"
+              id="filter-edition"
+              placeholder="e.g. 1"
+              min="1"
+              max="7"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label>Print # range</label>
+            <div class="print-range">
+              <input
+                type="number"
+                id="filter-print-min"
+                placeholder="Min"
+                min="1"
+              />
+              <span>–</span>
+              <input
+                type="number"
+                id="filter-print-max"
+                placeholder="Max"
+                min="1"
+              />
+            </div>
+          </div>
+
+          <div class="filter-group" style="min-width: 260px">
+            <label>Quality</label>
+            <div class="quality-checks" id="quality-checks"></div>
+          </div>
+
+          <div class="filter-actions">
+            <button class="btn btn-secondary" id="btn-clear">
+              Clear filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results table -->
+      <div class="panel" id="results-panel" style="display: none">
+        <h2>Cards</h2>
+        <div class="summary-bar" id="summary-bar"></div>
+        <div class="table-wrapper">
+          <table id="cards-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Character</th>
+                <th>Series</th>
+                <th>Print #</th>
+                <th>Edition</th>
+                <th>Quality</th>
+                <th>Tag</th>
+                <th>Frame</th>
+                <th>Morphed</th>
+                <th>Trimmed</th>
+              </tr>
+            </thead>
+            <tbody id="cards-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Code output -->
+      <div class="panel" id="codes-panel" style="display: none">
+        <h2>Card Codes</h2>
+        <div class="copy-btn-row">
+          <button class="btn btn-primary btn-sm" id="btn-copy">
+            Copy codes
+          </button>
+        </div>
+        <div class="code-output" id="code-output"></div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

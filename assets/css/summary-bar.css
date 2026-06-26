@@ -1,0 +1,11 @@
+.summary-bar {
+  font-size: 0.875rem;
+  color: #495057;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e9ecef;
+  margin-bottom: 0.75rem;
+}
+
+.summary-bar strong {
+  color: #1b6ec2;
+}

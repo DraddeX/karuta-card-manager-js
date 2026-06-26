@@ -1,0 +1,25 @@
+.quality-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.quality-checks label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.15s;
+}
+
+.quality-checks label:hover {
+  background: #e9ecef;
+}
+
+.quality-checks input:checked + span {
+  color: #c49a00;
+}
